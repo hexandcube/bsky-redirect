@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Bsky Redirect Settings</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        padding: 20px;
+        max-width: 400px;
+        background-color: #ffffff;
+        color: #292a2d;
+      }
+      h2 {
+        margin-top: 0;
+      }
+      .field {
+        margin-bottom: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+      button {
+        padding: 8px 15px;
+        background: #9c4333;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      button:hover {
+        background: #bb503d;
+      }
+      .status {
+        color: #157a32;
+        margin-top: 10px;
+        font-size: 0.9em;
+      }
+
+      .status.error {
+        color: #bb3d3d; 
+      }
+
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #292a2d; 
+          color: #ffffff; 
+        }
+        
+        input[type="text"] {
+          background-color: #3b3b3b;
+          color: #ffffff;
+          border: 1px solid #5f6368;
+        }
+        
+        .status { 
+          color: #81c995;
+        }
+        .status.error {
+          color: #f28b82; 
+        }
+      }
+
+      @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #292a2d; 
+        color: #ffffff; 
+      }
+      
+      input[type="text"] {
+        background-color: #3b3b3b;
+        color: #ffffff;
+        border: 1px solid #5f6368;
+      }
+      
+      .status { 
+        color: #81c995;
+      }
+    }
+    </style>
+  </head>
+  <body>
+    <h2>Bsky Redirect Settings</h2>
+    <div class="field">
+      <p>Any client that uses social-app's compatible URLs will work</p>
+      <label for="domain">Custom Client Domain:</label>
+      <input type="text" id="domain" placeholder="e.g. witchsky.app, pdsls.dev" />
+    </div>
+    <button id="save">Save Settings</button>
+    <div id="status" class="status"></div>
+
+    <script src="options.js"></script>
+  </body>
+</html>
