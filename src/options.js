@@ -13,9 +13,14 @@ function isValidDomain(input) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  chrome.storage.sync.get({ customDomain: DEFAULT_DESTINATION }, (items) => {
+  chrome.storage.sync.get({ customDomain: DEFAULT_DESTINATION, redirectEnabled: true }, (items) => {
     document.getElementById("domain").value = items.customDomain;
+    document.getElementById("enabled").checked = items.redirectEnabled;
   });
+});
+
+document.getElementById("enabled").addEventListener("change", (event) => {
+  chrome.storage.sync.set({ redirectEnabled: event.target.checked });
 });
 
 document.getElementById("save").addEventListener("click", () => {
@@ -25,7 +30,7 @@ document.getElementById("save").addEventListener("click", () => {
   if (!isValidDomain(domainInput)) {
     status.textContent = "Error: Please enter a valid domain (e.g. witchsky.app)";
     status.classList.add("error");
-    return; 
+    return;
   }
 
   chrome.storage.sync.set({ customDomain: domainInput }, () => {
